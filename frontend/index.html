@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="../backend/icon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>My Todo List</h1>
+        <p class="subtitle">Organize your day, one task at a time.</p>
+
+        <form id="todo-form">
+            <input type="text" id="todo-input" placeholder="Enter your task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <p id="message"></p>
+
+        <div class="task-header">
+            <h2>My Tasks</h2>
+            <span id="task-count">0 tasks</span>
+        </div>
+
+        <ul id="todo-list"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
