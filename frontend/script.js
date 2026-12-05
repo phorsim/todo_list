@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/todos";
+const API_URL = "http://18.141.123.45/api/todos";
 
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
