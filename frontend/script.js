@@ -8,19 +8,27 @@ const taskCount = document.getElementById("task-count");
 const message = document.getElementById("message");
 
 // GET: Display all todos
-async function getTodos() {
+async function addTodo(title) {
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                title: title,
+                completed: false
+            })
+        });
 
         if (!response.ok) {
-            throw new Error("Failed to get todos");
+            throw new Error("Failed to add task");
         }
 
-        const todos = await response.json();
+        getTodos();
 
-        renderTodos(todos);
     } catch (error) {
-        message.textContent = error.message;
+        console.error(error);
     }
 }
 
