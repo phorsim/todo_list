@@ -8,27 +8,21 @@ const taskCount = document.getElementById("task-count");
 const message = document.getElementById("message");
 
 // GET: Display all todos
-async function addTodo(title) {
+async function getTodos() {
     try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                title: title,
-                completed: false
-            })
-        });
+        const response = await fetch(API_URL);
 
         if (!response.ok) {
-            throw new Error("Failed to add task");
+            throw new Error("Failed to load tasks");
         }
 
-        getTodos();
+        const todos = await response.json();
+
+        renderTodos(todos);
 
     } catch (error) {
-        console.error(error);
+        console.error("Get error:", error);
+        message.textContent = "Cannot load tasks: " + error.message;
     }
 }
 
@@ -103,7 +97,10 @@ form.addEventListener("submit", async (event) => {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ title })
+            body: JSON.stringify({
+                title: title,
+                completed: false
+            })
         });
 
         if (!response.ok) {
@@ -113,8 +110,10 @@ form.addEventListener("submit", async (event) => {
         input.value = "";
         message.textContent = "Task added successfully!";
 
-        getTodos();
+        await getTodos();
+
     } catch (error) {
+        console.error("Add error:", error);
         message.textContent = error.message;
     }
 });
@@ -134,8 +133,11 @@ async function updateTodo(id, data) {
             throw new Error("Failed to update task");
         }
 
-        getTodos();
+        message.textContent = "Task updated successfully!";
+        await getTodos();
+
     } catch (error) {
+        console.error("Update error:", error);
         message.textContent = error.message;
     }
 }
@@ -156,9 +158,10 @@ async function deleteTodo(id) {
         }
 
         message.textContent = "Task deleted successfully!";
+        await getTodos();
 
-        getTodos();
     } catch (error) {
+        console.error("Delete error:", error);
         message.textContent = error.message;
     }
 }
